@@ -66,7 +66,7 @@ while (true)
     Console.WriteLine("Något kanske är efter dig vi får se!");
     option();
     int n = numb(5);
-    if(n == 1)
+    if (n == 1)
     {
       Console.WriteLine(n);
     }
@@ -92,7 +92,7 @@ static void option()
   Console.WriteLine("Vad vill du göra idag?");
   for (int i = 0; i < options.Count; i++)
   {
-    Console.WriteLine($"{i+1} {options[i]}");
+    Console.WriteLine($"{i + 1} {options[i]}");
   }
 
 }
@@ -100,20 +100,24 @@ static void option()
 // skapar en metod för en tryparse  
 
 static int numb(int max)
-{ 
+{
   string choose;
-  int result = 0;
-  
+  Console.WriteLine("Skriv in en siffra!");
 
-  while (result <= 0 || result > max)
+  while (true)
   {
+    
     choose = Console.ReadLine();
 
-    int.TryParse(choose, out result);
-   
-   
-}
+    bool succses = int.TryParse(choose, out int result);
 
-
-  return result;
+    if (succses && result > 0 && result <= max)
+    {
+      return result;
+    }
+    else
+    {
+      Console.WriteLine("Du måste skriva en gilltig siffra!");
+    }
+  }
 }
